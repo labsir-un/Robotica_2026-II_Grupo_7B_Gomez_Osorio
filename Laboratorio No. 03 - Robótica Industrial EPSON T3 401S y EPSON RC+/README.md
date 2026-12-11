@@ -6,7 +6,6 @@
 | **Institución** | Universidad Nacional de Colombia, Sede Bogotá (LabSIR) |
 | **Integrantes** | Samuel David Osorio Gutiérrez y Santiago Gómez Camargo |
 | **Manipulador y entorno** | EPSON SCARA T3-401S (`Junior`) con EPSON RC+ 7.0 (`v7.5.2`) y lenguaje `SPEL+` |
-| **Programa fuente anexo** | [`code/Main.prg`](./code/Main.prg) |
 
 ---
 
