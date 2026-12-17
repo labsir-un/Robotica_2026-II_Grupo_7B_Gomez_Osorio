@@ -1,0 +1,103 @@
+tiempo_transicion: 2.0
+metodo: quintica
+
+poses:
+  - nombre: Intro - Saludo arriba
+    angulos_deg: [0.0, 25.0, -55.0, 30.0, 25.0]
+    duracion: 2.5
+
+  - nombre: Intro - Cierre de pinza
+    angulos_deg: [0.0, 25.0, -55.0, -25.0, -35.0]
+    duracion: 2.0
+
+  - nombre: Intro - Mirada izquierda
+    angulos_deg: [-45.0, 15.0, -40.0, 20.0, 20.0]
+    duracion: 1.8
+
+  - nombre: Intro - Mirada derecha
+    angulos_deg: [45.0, 15.0, -40.0, -20.0, -30.0]
+    duracion: 1.7
+
+  - nombre: Verso - Pulso 1
+    angulos_deg: [-30.0, -15.0, 35.0, -35.0, 25.0]
+    duracion: 2.0
+
+  - nombre: Verso - Pulso 2
+    angulos_deg: [30.0, 30.0, -65.0, 40.0, -35.0]
+    duracion: 2.0
+
+  - nombre: Verso - Pulso 3
+    angulos_deg: [-50.0, -10.0, 25.0, -40.0, 25.0]
+    duracion: 2.0
+
+  - nombre: Verso - Pulso 4
+    angulos_deg: [50.0, 30.0, -65.0, 35.0, -35.0]
+    duracion: 2.0
+
+  - nombre: Verso - Preparacion coro
+    angulos_deg: [0.0, -40.0, 80.0, -40.0, 30.0]
+    duracion: 2.0
+
+  - nombre: Coro 1 - Giro izq amplio
+    angulos_deg: [-90.0, -20.0, 45.0, -50.0, -40.0]
+    duracion: 2.0
+
+  - nombre: Coro 1 - Giro der amplio
+    angulos_deg: [90.0, 25.0, -60.0, 50.0, 30.0]
+    duracion: 2.0
+
+  - nombre: Coro 1 - Rebote centro 1
+    angulos_deg: [-65.0, -22.0, 50.0, -45.0, -40.0]
+    duracion: 2.0
+
+  - nombre: Coro 1 - Rebote centro 2
+    angulos_deg: [65.0, 25.0, -65.0, 45.0, 30.0]
+    duracion: 2.0
+
+  - nombre: Coro 1 - Ola muneca izq
+    angulos_deg: [-85.0, -5.0, -20.0, -55.0, -35.0]
+    duracion: 2.0
+
+  - nombre: Coro 1 - Ola muneca der
+    angulos_deg: [85.0, -5.0, -20.0, 55.0, 25.0]
+    duracion: 2.0
+
+  - nombre: Puente - Diagonal alta izq
+    angulos_deg: [-60.0, 0.0, 45.0, -75.0, -35.0]
+    duracion: 2.0
+
+  - nombre: Puente - Diagonal baja der
+    angulos_deg: [60.0, -20.0, -50.0, 50.0, 25.0]
+    duracion: 2.0
+
+  - nombre: Puente - Chasquido 1
+    angulos_deg: [0.0, 10.0, -35.0, -45.0, -40.0]
+    duracion: 2.0
+
+  - nombre: Puente - Chasquido 2
+    angulos_deg: [0.0, 10.0, -35.0, 45.0, 30.0]
+    duracion: 2.0
+
+  - nombre: Coro 2 - Giro rapido izq
+    angulos_deg: [-95.0, -18.0, 40.0, -55.0, -40.0]
+    duracion: 2.0
+
+  - nombre: Coro 2 - Giro rapido der
+    angulos_deg: [95.0, 30.0, -70.0, 55.0, 30.0]
+    duracion: 2.0
+
+  - nombre: Coro 2 - Pico alto
+    angulos_deg: [-40.0, 15.0, 30.0, -70.0, -35.0]
+    duracion: 2.0
+
+  - nombre: Coro 2 - Pico bajo
+    angulos_deg: [40.0, -22.0, 35.0, 40.0, 30.0]
+    duracion: 2.0
+
+  - nombre: Cierre - Reverencia
+    angulos_deg: [0.0, -20.0, -65.0, 50.0, -30.0]
+    duracion: 2.0
+
+  - nombre: Cierre - Posicion segura
+    angulos_deg: [0.0, 0.0, 0.0, 0.0, 0.0]
+    duracion: 2.0

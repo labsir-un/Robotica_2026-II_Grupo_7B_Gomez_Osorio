@@ -1,0 +1,58 @@
+tiempo_transicion: 2.0
+poses:
+- nombre: pose_1
+  angulos_deg:
+  - 33.72
+  - -16.42
+  - 38.42
+  - 29.33
+  - -7.33
+- nombre: pose_2
+  angulos_deg:
+  - -59.24
+  - 4.99
+  - 29.91
+  - 18.18
+  - -7.33
+- nombre: pose_3
+  angulos_deg:
+  - -58.94
+  - -27.27
+  - 85.04
+  - 33.43
+  - -7.33
+- nombre: pose_4
+  angulos_deg:
+  - -17.3
+  - 4.99
+  - 55.43
+  - -2.64
+  - -7.33
+- nombre: pose_5
+  angulos_deg:
+  - -71.26
+  - -54.25
+  - 24.63
+  - -27.57
+  - -7.33
+- nombre: pose_6
+  angulos_deg:
+  - 13.49
+  - -12.32
+  - 106.16
+  - -29.62
+  - -7.33
+- nombre: pose_7
+  angulos_deg:
+  - 38.12
+  - -12.9
+  - -80.65
+  - 29.91
+  - -7.33
+- nombre: pose_8
+  angulos_deg:
+  - 108.5
+  - 9.97
+  - 95.01
+  - -29.03
+  - -7.33
