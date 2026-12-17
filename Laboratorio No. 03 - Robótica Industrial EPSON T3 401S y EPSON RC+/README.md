@@ -407,4 +407,5 @@ Además, el programa completo desarrollado en **SPEL+** se entrega como document
 | **`CargarRutas`** | Inicialización de vectores hamiltonianos | Separa con `ParseStr` las cadenas de treinta posiciones desfasadas diecisiete pasos y carga en memoria los arreglos enteros `rutaA(30)` y `rutaB(30)` |
 | **`MoverHuevo(origenIdx, destinoIdx)`** | Transferencia segura de un huevo | Salta a `+Z(20)` sobre el origen, baja con `Move`, activa succión con `Off DO_09` confirmando en `DI_09`, salta sobre el destino, deposita con `On DO_09` más `Wait 0.3` y despeja verticalmente `+Z(20)` |
 
+Link del video: https://youtu.be/w4gypVdh5PU
 ---
