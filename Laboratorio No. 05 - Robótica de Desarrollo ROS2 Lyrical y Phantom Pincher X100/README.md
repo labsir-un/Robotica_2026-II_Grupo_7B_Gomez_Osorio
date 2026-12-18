@@ -79,9 +79,9 @@ Laboratorio No. 05 - Robótica de Desarrollo ROS2 Lyrical y Phantom Pincher X100
 
 ---
 
-## 3. Arquitectura y flujo de datos en ROS 2
+## 3. Diagrama de flujo de acciones y grafo ROS 2
 
-![Diagrama de flujo y arquitectura ROS 2](src/pincher_control/pincher_control/docs/diagramas/diagrama_flujo_arquitectura.svg)
+![Diagrama de flujo y arquitectura ROS 2](docs/diagramas/diagrama_flujo_arquitectura.svg)
 
 ```mermaid
 flowchart TD
@@ -104,6 +104,7 @@ flowchart TD
 ```
 
 ---
+
 
 ## 4. Estación de trabajo, motores y geometría del robot
 
