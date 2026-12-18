@@ -101,11 +101,25 @@ def revision(nodo, posicion, bloquear=True):
 
 
 def enviar_posicion(nodo, pub, posicion, err=None, bloquear=True):
-    """Aplica corrección de cero (opcional), valida límites y publica si es seguro."""
+    """Valida límites seguros, aplica corrección de cero (opcional) y publica."""
+    ok, junta, val, li, ls = dentro_de_limites(posicion)
+    if not ok and bloquear:
+        print(
+            f"[BLOQUEADO] {junta.upper()} = {val:.2f}° fuera de "
+            f"[{li}°, {ls}°]. No se envía el comando."
+        )
+        return None
+
     if err is not None:
         pos_envio = [a + e for a, e in zip(posicion, err)]
     else:
         pos_envio = list(posicion)
+
+    # Recorte mínimo por si el pequeño offset (~0.3°) hace que un ángulo válido toque el borde
+    pos_envio = [
+        max(DISTANCIA_SEGURA[n][0], min(DISTANCIA_SEGURA[n][1], v))
+        for n, v in zip(NOMBRES_JUNTAS, pos_envio)
+    ]
 
     msg = revision(nodo, pos_envio, bloquear=bloquear)
     if msg is None:
@@ -163,11 +177,17 @@ def ejecutar_trayectoria(
     nodo, monitor, pub, err, q0, qf,
     T=4.0, dt=0.05, metodo='lineal', esperar_inicio=True
 ):
+    # Acota q0 a límites seguros por si la lectura física inicial tiene una leve deriva
+    q0_seguro = [
+        max(DISTANCIA_SEGURA[n][0], min(DISTANCIA_SEGURA[n][1], v))
+        for n, v in zip(NOMBRES_JUNTAS, q0)
+    ]
+
     if esperar_inicio:
-        msg_ini = enviar_posicion(nodo, pub, q0, err)
+        msg_ini = enviar_posicion(nodo, pub, q0_seguro, err)
         if msg_ini is None:
             return [], {}, {}
-        esperar_posicion(monitor, NOMBRES_JUNTAS, q0)
+        esperar_posicion(monitor, NOMBRES_JUNTAS, q0_seguro)
 
     tiempos = []
     q_deseada = {n: [] for n in NOMBRES_JUNTAS}
@@ -179,7 +199,7 @@ def ejecutar_trayectoria(
     for k in range(pasos + 1):
         t_obj = k * dt
         tau = k / pasos
-        q_k = interpolar(q0, qf, tau, metodo=metodo)
+        q_k = interpolar(q0_seguro, qf, tau, metodo=metodo)
 
         msg = enviar_posicion(nodo, pub, q_k, err)
         if msg is None:
@@ -202,6 +222,7 @@ def ejecutar_trayectoria(
 # ACTIVIDAD 4: Movimiento individual de articulaciones
 # ==============================================================================
 def actividad_4(nodo, monitor, pub, err):
+    home = [0.0, 0.0, 0.0, 0.0, 0.0]
     pruebas_por_junta = {
         'waist':    [-45.0, 30.0, 60.0],
         'shoulder': [-40.0, -15.0, 20.0],
@@ -210,29 +231,57 @@ def actividad_4(nodo, monitor, pub, err):
         'gripper':  [-35.0, 15.0, 30.0],
     }
 
-    print("\n--- Actividad 4: Movimiento individual ---")
-    print("Articulaciones:", ", ".join(NOMBRES_JUNTAS), "| 'todas' para ejecutar secuencia")
-    eleccion = input("Seleccione articulación: ").strip().lower()
+    enviar_posicion(nodo, pub, home, err)
+    esperar_posicion(monitor, NOMBRES_JUNTAS, home)
 
-    juntas = NOMBRES_JUNTAS if eleccion == 'todas' else [eleccion]
-    for junta in juntas:
-        if junta not in pruebas_por_junta:
-            print(f"Articulación '{junta}' no válida.")
-            continue
+    while rclpy.ok():
+        print("\n--- Actividad 4: Movimiento individual ---")
+        print("1. Manual (seleccionar articulación y ángulo)")
+        print("2. Secuencia automática (3 posiciones por junta + regreso a 0°)")
+        print("3. Regresar a posición de referencia (HOME)")
+        print("0. Volver al menú")
+        modo = input("Opción: ").strip()
 
-        idx = NOMBRES_JUNTAS.index(junta)
-        print(f"\nProbando {junta.upper()}...")
-        for angulo in pruebas_por_junta[junta]:
-            pos = [0.0, 0.0, 0.0, 0.0, 0.0]
-            pos[idx] = angulo
+        if modo == '1':
+            print("Articulaciones:", ", ".join(NOMBRES_JUNTAS))
+            junta = input("Seleccione articulación: ").strip().lower()
+            if junta not in NOMBRES_JUNTAS:
+                print(f"Articulación '{junta}' no válida.")
+                continue
+            li, ls = DISTANCIA_SEGURA[junta]
+            try:
+                angulo = float(input(f"Ángulo en grados para {junta} [{li}° a {ls}°]: "))
+            except ValueError:
+                print("Valor numérico inválido.")
+                continue
+            pos = monitor.leer_lista_deg()
+            pos[NOMBRES_JUNTAS.index(junta)] = angulo
             if enviar_posicion(nodo, pub, pos, err) is not None:
                 esperar_posicion(monitor, NOMBRES_JUNTAS, pos)
-                print(f"  {junta} -> deseado: {angulo}° | medido: {monitor.leer_junta(junta):.2f}°")
-
-        # Regresar a referencia
-        home = [0.0, 0.0, 0.0, 0.0, 0.0]
-        enviar_posicion(nodo, pub, home, err)
-        esperar_posicion(monitor, NOMBRES_JUNTAS, home)
+                print(f"  {junta} -> deseado: {angulo:.2f}° | medido: {monitor.leer_junta(junta):.2f}°")
+        elif modo == '2':
+            print("Articulaciones:", ", ".join(NOMBRES_JUNTAS), "| 'todas'")
+            eleccion = input("Seleccione articulación: ").strip().lower()
+            juntas = NOMBRES_JUNTAS if eleccion == 'todas' else [eleccion]
+            for junta in juntas:
+                if junta not in pruebas_por_junta:
+                    print(f"Articulación '{junta}' no válida.")
+                    continue
+                idx = NOMBRES_JUNTAS.index(junta)
+                print(f"\nProbando {junta.upper()}...")
+                for angulo in pruebas_por_junta[junta]:
+                    pos = home.copy()
+                    pos[idx] = angulo
+                    if enviar_posicion(nodo, pub, pos, err) is not None:
+                        esperar_posicion(monitor, NOMBRES_JUNTAS, pos)
+                        print(f"  {junta} -> deseado: {angulo}° | medido: {monitor.leer_junta(junta):.2f}°")
+                enviar_posicion(nodo, pub, home, err)
+                esperar_posicion(monitor, NOMBRES_JUNTAS, home)
+        elif modo == '3':
+            enviar_posicion(nodo, pub, home, err)
+            esperar_posicion(monitor, NOMBRES_JUNTAS, home)
+        elif modo == '0':
+            break
 
 
 # ==============================================================================
@@ -600,20 +649,22 @@ def actividad_12(nodo, monitor, pub, err):
     for i, (x, y, z, th) in enumerate(puntos_prueba, start=1):
         q_actual = monitor.leer_lista_deg()
         print(f"\nPunto {i}: x={x:.3f} m, y={y:.3f} m, z={z:.3f} m, theta={th:.1f}°")
-        mejor, todas = cinematica_inversa(x, y, z, th, q_actual=q_actual)
+        mejor, todas, detalle = cinematica_inversa(x, y, z, th, q_actual=q_actual)
 
         for s in todas:
             estado = "VÁLIDA" if s['valida'] else f"DESCARTADA ({s['motivo']})"
             ang_txt = [round(v, 2) for v in s['q'][:4]]
-            print(f"  {s['tipo']:11s}: {ang_txt} -> {estado}")
+            print(f"  {s['orientacion']:6s} / codo {s['tipo']:6s}: {ang_txt} -> {estado}")
 
         if mejor is not None:
-            print(f"  -> Ejecutando {mejor['tipo']}: {[round(v, 2) for v in mejor['q']]}")
+            print(f"  -> Ejecutando {detalle}: {[round(v, 2) for v in mejor['q']]}")
             ejecutar_trayectoria(
                 nodo, monitor, pub, err,
                 q_actual, mejor['q'], T=2.5, metodo='quintica', esperar_inicio=False
             )
             esperar_posicion(monitor, NOMBRES_JUNTAS, mejor['q'], pausa=1.0)
+        else:
+            print(f"  -> [NO EJECUTADO] {detalle}")
 
 
 # ==============================================================================
@@ -711,7 +762,7 @@ def actividad_13(nodo, monitor, pub, err, archivo_yaml='poses_pincher.yaml'):
 # ==============================================================================
 def _publicar_marker_trazo(nodo, pub_marker, puntos_xyz):
     marker = Marker()
-    marker.header.frame_id = 'base_link'
+    marker.header.frame_id = 'world'
     marker.header.stamp = nodo.get_clock().now().to_msg()
     marker.ns = 'trazo_figura'
     marker.id = 0

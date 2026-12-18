@@ -1,0 +1,26 @@
+# Carpetas de compilación ROS 2 (prohibidas en entrega GitHub)
+build/
+install/
+log/
+
+# Archivos compilados y caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Respaldos comprimidos y temporales
+*.zip
+*.7z
+*.tar.gz
+*.bak
+*.swp
+*~
+
+# Configuración local de editores y entorno
+.vscode/
+.idea/
+.ai_context/
+.DS_Store
+Thumbs.db
