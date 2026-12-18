@@ -18,35 +18,31 @@
     Pedro Fabián Cárdenas Herrera<br>
     Manuel Felipe Carranza Montenegro</h4>
 
-<p>
-  <img alt="Ubuntu 26.04 LTS" src="https://img.shields.io/badge/Ubuntu-26.04%20LTS-E95420?logo=ubuntu&logoColor=white">
-  <img alt="ROS 2 Lyrical" src="https://img.shields.io/badge/ROS%202-Lyrical%20Luth-22314E?logo=ros&logoColor=white">
-  <img alt="Package" src="https://img.shields.io/badge/Package-my__turtle__controller-2ea44f">
-</p>
-
 </div>
 
 ---
 
 ## Tabla de contenidos
 
-1. [Descripción general y objetivos](#1-descripción-general-y-objetivos)
-2. [Estructura del proyecto y código fuente](#2-estructura-del-proyecto-y-código-fuente)
-3. [Trabajo en consola de Linux y Terminator](#3-trabajo-en-consola-de-linux-y-terminator)
-4. [Control de movimiento manual](#4-control-de-movimiento-manual)
-5. [Acciones complementarias y trayectorias automáticas](#5-acciones-complementarias-y-trayectorias-automáticas)
-6. [Dibujo automático de letras personalizadas](#6-dibujo-automático-de-letras-personalizadas)
-7. [Sistema líder-seguidor con dos tortugas](#7-sistema-líder-seguidor-con-dos-tortugas)
-8. [Nodos, tópicos, servicios y parámetros en ROS 2 Lyrical](#8-nodos-tópicos-servicios-y-parámetros-en-ros-2-lyrical)
-9. [Diagrama de flujo](#9-diagrama-de-flujo)
-10. [Verificación de la arquitectura ROS 2](#10-verificación-de-la-arquitectura-ros-2)
-11. [Evidencias de funcionamiento](#11-evidencias-de-funcionamiento)
-12. [Compilación y ejecución](#12-compilación-y-ejecución)
-13. [Video explicativo](#13-video-explicativo)
-14. [Conclusiones](#14-conclusiones)
+```text
+Tabla de contenidos/
+├── 01. Descripción general y objetivos
+├── 02. Estructura del proyecto y código fuente
+├── 03. Trabajo en consola de Linux y Terminator
+├── 04. Control de movimiento manual
+├── 05. Acciones complementarias y trayectorias automáticas
+├── 06. Dibujo automático de letras personalizadas
+├── 07. Sistema líder-seguidor con dos tortugas
+├── 08. Nodos, tópicos, servicios y parámetros en ROS 2 Lyrical
+├── 09. Diagrama de flujo
+├── 10. Verificación de la arquitectura ROS 2
+├── 11. Evidencias de funcionamiento
+├── 12. Compilación y ejecución
+├── 13. Video explicativo
+└── 14. Conclusiones
+```
 
 ---
-
 ## 1. Descripción general y objetivos
 
 En este cuarto laboratorio construimos una aplicación en Python con `rclpy` para controlar el simulador `turtlesim` sobre Ubuntu 26.04 LTS y ROS 2 Lyrical Luth. La idea central del ejercicio es dejar de usar `turtle_teleop_key` y escribir nuestros propios nodos para mover la tortuga principal desde el teclado, trazar figuras geométricas, dibujar las iniciales del grupo y controlar una segunda tortuga que persiga a la primera en lazo cerrado.
