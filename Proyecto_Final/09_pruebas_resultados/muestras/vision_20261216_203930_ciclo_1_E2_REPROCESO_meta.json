@@ -1,0 +1,137 @@
+{
+  "timestamp": 1797471570.76,
+  "mode": "opencv",
+  "camera_live": true,
+  "source_tag": "V4L2 (/dev/video0 MJPG)",
+  "camera_device": "/dev/video0",
+  "view_mode": "rgb",
+  "fps": 14.9,
+  "hsv_lower": [
+    0,
+    0,
+    140
+  ],
+  "hsv_upper": [
+    180,
+    70,
+    255
+  ],
+  "fixture_tubo_cm": [
+    14.5,
+    5.5
+  ],
+  "codo": null,
+  "union": null,
+  "tee": null,
+  "tubo": null,
+  "inciertas": [
+    {
+      "label": "incierta",
+      "raw_class": "opencv_incierta",
+      "confidence": 0.45,
+      "u": 327.5,
+      "v": 353.8,
+      "x_cm": 20.19,
+      "y_cm": 0.38,
+      "z_cm": 6.0,
+      "yaw_deg": 79.8,
+      "bbox": [
+        211,
+        234,
+        439,
+        447
+      ],
+      "area_px": 31719.0,
+      "solidity": 0.861,
+      "aspect_ratio": 1.012,
+      "source": "opencv",
+      "circularity": 0.274,
+      "defects_count": 2
+    },
+    {
+      "label": "incierta",
+      "raw_class": "opencv_incierta",
+      "confidence": 0.45,
+      "u": 235.7,
+      "v": 180.7,
+      "x_cm": 11.54,
+      "y_cm": -4.21,
+      "z_cm": 6.0,
+      "yaw_deg": 70.6,
+      "bbox": [
+        198,
+        129,
+        271,
+        230
+      ],
+      "area_px": 4602.0,
+      "solidity": 0.895,
+      "aspect_ratio": 1.171,
+      "source": "opencv",
+      "circularity": 0.605,
+      "defects_count": 1
+    }
+  ],
+  "counts_by_class": {
+    "codo_pvc": 0,
+    "union_pvc": 0,
+    "tee_pvc": 0,
+    "tubo_pvc": 0,
+    "incierta": 2
+  },
+  "all_detections": [
+    {
+      "label": "incierta",
+      "raw_class": "opencv_incierta",
+      "confidence": 0.45,
+      "u": 327.5,
+      "v": 353.8,
+      "x_cm": 20.19,
+      "y_cm": 0.38,
+      "z_cm": 6.0,
+      "yaw_deg": 79.8,
+      "bbox": [
+        211,
+        234,
+        439,
+        447
+      ],
+      "area_px": 31719.0,
+      "solidity": 0.861,
+      "aspect_ratio": 1.012,
+      "source": "opencv",
+      "circularity": 0.274,
+      "defects_count": 2
+    },
+    {
+      "label": "incierta",
+      "raw_class": "opencv_incierta",
+      "confidence": 0.45,
+      "u": 235.7,
+      "v": 180.7,
+      "x_cm": 11.54,
+      "y_cm": -4.21,
+      "z_cm": 6.0,
+      "yaw_deg": 70.6,
+      "bbox": [
+        198,
+        129,
+        271,
+        230
+      ],
+      "area_px": 4602.0,
+      "solidity": 0.895,
+      "aspect_ratio": 1.171,
+      "source": "opencv",
+      "circularity": 0.605,
+      "defects_count": 1
+    }
+  ],
+  "verification": {
+    "decision": "REPROCESO",
+    "recipe": "E2",
+    "near_fixture_count": 0,
+    "uncertain_count": 2,
+    "reason": "Clasificación incierta en escena de verificación"
+  }
+}

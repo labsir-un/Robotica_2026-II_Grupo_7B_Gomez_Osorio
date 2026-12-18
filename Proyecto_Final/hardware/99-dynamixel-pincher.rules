@@ -1,0 +1,32 @@
+# Filtros USB para adaptadores seriales DYNAMIXEL / PhantomX Pincher X100
+# - Solo aplica a VID/PID específicos (no afecta teclados, mouse, cámaras ni discos)
+# - Grupo dialout + permisos 0660 (sin sudo ni chmod 777)
+# - Bloquea interferencia de ModemManager (ID_MM_DEVICE_IGNORE / ID_MM_PORT_IGNORE)
+# - Fija latency_timer=1 ms en FTDI para comunicación estable a 1 Mbps (AX-12A / XL430)
+# - Crea enlace persistente /dev/ttyDXL para U2D2 / USB2Dynamixel
+
+# ROBOTIS U2D2 (FTDI FT232H - 0403:6014)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6014", GROUP="dialout", MODE="0660", SYMLINK+="ttyDXL", ENV{ID_MM_DEVICE_IGNORE}="1", ENV{ID_MM_PORT_IGNORE}="1"
+ACTION=="add|bind", SUBSYSTEM=="usb-serial", DRIVER=="ftdi_sio", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6014", ATTR{latency_timer}="1"
+
+# ROBOTIS USB2Dynamixel / FTDI FT232R (0403:6001)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", GROUP="dialout", MODE="0660", SYMLINK+="ttyDXL", ENV{ID_MM_DEVICE_IGNORE}="1", ENV{ID_MM_PORT_IGNORE}="1"
+ACTION=="add|bind", SUBSYSTEM=="usb-serial", DRIVER=="ftdi_sio", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", ATTR{latency_timer}="1"
+
+# FTDI FT231X (0403:6015)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6015", GROUP="dialout", MODE="0660", SYMLINK+="ttyDXL", ENV{ID_MM_DEVICE_IGNORE}="1", ENV{ID_MM_PORT_IGNORE}="1"
+ACTION=="add|bind", SUBSYSTEM=="usb-serial", DRIVER=="ftdi_sio", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6015", ATTR{latency_timer}="1"
+
+# FTDI USB Serial Converter con PID 0000 (adaptadores FT232R de laboratorio - 0403:0000)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="0000", GROUP="dialout", MODE="0660", SYMLINK+="ttyDXL", ENV{ID_MM_DEVICE_IGNORE}="1", ENV{ID_MM_PORT_IGNORE}="1"
+ACTION=="add|bind", SUBSYSTEM=="usb-serial", DRIVER=="ftdi_sio", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="0000", ATTR{latency_timer}="1"
+
+# ROBOTIS OpenCR / STM32 CDC ACM (0483:5740)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", GROUP="dialout", MODE="0660", SYMLINK+="ttyOpenCR", ENV{ID_MM_DEVICE_IGNORE}="1", ENV{ID_MM_PORT_IGNORE}="1"
+
+# Silicon Labs CP210x (10c4:ea60)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", GROUP="dialout", MODE="0660", ENV{ID_MM_DEVICE_IGNORE}="1", ENV{ID_MM_PORT_IGNORE}="1"
+
+# WCH CH340/CH341 (1a86:7523) y CH343 (1a86:55d3)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", GROUP="dialout", MODE="0660", ENV{ID_MM_DEVICE_IGNORE}="1", ENV{ID_MM_PORT_IGNORE}="1"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d3", GROUP="dialout", MODE="0660", ENV{ID_MM_DEVICE_IGNORE}="1", ENV{ID_MM_PORT_IGNORE}="1"

@@ -1,0 +1,116 @@
+{
+  "timestamp": 1797492327.559,
+  "mode": "opencv",
+  "camera_live": true,
+  "source_tag": "V4L2 (/dev/video0 MJPG)",
+  "camera_device": "/dev/video0",
+  "view_mode": "rgb",
+  "fps": 14.3,
+  "hsv_lower": [
+    0,
+    0,
+    155
+  ],
+  "hsv_upper": [
+    180,
+    65,
+    255
+  ],
+  "fixture_tubo_cm": [
+    14.5,
+    5.5
+  ],
+  "roi_center_px": [
+    280.0,
+    205.0
+  ],
+  "white_bases_ignored": 1,
+  "bg_reference_active": false,
+  "kalman_enabled": true,
+  "kalman_confirmed_tracks": 1,
+  "kalman_tracks": [
+    {
+      "track_id": 145,
+      "label": "codo_pvc",
+      "hits": 8,
+      "age": 8,
+      "missed": 0,
+      "predicted": false,
+      "vel_u_px_s": 0.4,
+      "vel_v_px_s": 0.1,
+      "pos_std_px": 2.75,
+      "raw_u": 411.8,
+      "raw_v": 284.8
+    }
+  ],
+  "codo": {
+    "label": "codo_pvc",
+    "raw_class": "opencv_codo_pvc",
+    "confidence": 0.822,
+    "u": 411.6,
+    "v": 285.0,
+    "x_cm": 18.5,
+    "y_cm": 6.58,
+    "z_cm": 6.0,
+    "yaw_deg": 44.8,
+    "bbox": [
+      386,
+      241,
+      440,
+      329
+    ],
+    "area_px": 2712.5,
+    "solidity": 0.847,
+    "aspect_ratio": 1.153,
+    "source": "opencv",
+    "circularity": 0.588,
+    "defects_count": 1,
+    "polygon": null
+  },
+  "union": null,
+  "tee": null,
+  "tubo": null,
+  "inciertas": [],
+  "counts_by_class": {
+    "codo_pvc": 1,
+    "union_pvc": 0,
+    "tee_pvc": 0,
+    "tubo_pvc": 0,
+    "incierta": 0
+  },
+  "all_detections": [
+    {
+      "label": "codo_pvc",
+      "raw_class": "opencv_codo_pvc",
+      "confidence": 0.822,
+      "u": 411.6,
+      "v": 285.0,
+      "x_cm": 18.5,
+      "y_cm": 6.58,
+      "z_cm": 6.0,
+      "yaw_deg": 44.8,
+      "bbox": [
+        386,
+        241,
+        440,
+        329
+      ],
+      "area_px": 2712.5,
+      "solidity": 0.847,
+      "aspect_ratio": 1.153,
+      "source": "opencv",
+      "circularity": 0.588,
+      "defects_count": 1,
+      "polygon": null
+    }
+  ],
+  "verification": {
+    "decision": "APROBADO",
+    "recipe": "E2",
+    "near_fixture_count": 1,
+    "closest_label": "codo_pvc",
+    "offset_cm": 4.14,
+    "uncertain_count": 0,
+    "reason": "Acople verificado en fixture (codo_pvc, desv=4.1 cm)"
+  }
+}

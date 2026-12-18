@@ -1,0 +1,247 @@
+{
+  "timestamp": 1797487398.862,
+  "mode": "opencv",
+  "camera_live": true,
+  "source_tag": "V4L2 (/dev/video0 MJPG)",
+  "camera_device": "/dev/video0",
+  "view_mode": "rgb",
+  "fps": 14.9,
+  "hsv_lower": [
+    0,
+    0,
+    155
+  ],
+  "hsv_upper": [
+    180,
+    65,
+    255
+  ],
+  "fixture_tubo_cm": [
+    14.5,
+    5.5
+  ],
+  "roi_center_px": [
+    275.3,
+    224.6
+  ],
+  "white_bases_ignored": 1,
+  "bg_reference_active": false,
+  "kalman_enabled": true,
+  "kalman_confirmed_tracks": 3,
+  "kalman_tracks": [
+    {
+      "track_id": 123,
+      "label": "union_pvc",
+      "hits": 8,
+      "age": 16,
+      "missed": 0,
+      "predicted": false,
+      "vel_u_px_s": -0.1,
+      "vel_v_px_s": -0.1,
+      "pos_std_px": 3.08,
+      "raw_u": 103.1,
+      "raw_v": 289.3
+    },
+    {
+      "track_id": 124,
+      "label": "union_pvc",
+      "hits": 11,
+      "age": 16,
+      "missed": 0,
+      "predicted": false,
+      "vel_u_px_s": 0.2,
+      "vel_v_px_s": -0.3,
+      "pos_std_px": 2.37,
+      "raw_u": 148.1,
+      "raw_v": 283.9
+    },
+    {
+      "track_id": 94,
+      "label": "tubo_pvc",
+      "hits": 57,
+      "age": 57,
+      "missed": 0,
+      "predicted": false,
+      "vel_u_px_s": 0.8,
+      "vel_v_px_s": 0.0,
+      "pos_std_px": 2.1,
+      "raw_u": 408.8,
+      "raw_v": 269.1
+    }
+  ],
+  "codo": null,
+  "union": {
+    "label": "union_pvc",
+    "raw_class": "opencv_union_pvc",
+    "confidence": 0.72,
+    "u": 148.0,
+    "v": 283.4,
+    "x_cm": 17.44,
+    "y_cm": -6.36,
+    "z_cm": 6.0,
+    "yaw_deg": 102.1,
+    "bbox": [
+      132,
+      257,
+      167,
+      314
+    ],
+    "area_px": 1249.5,
+    "solidity": 0.937,
+    "aspect_ratio": 1.852,
+    "source": "opencv",
+    "circularity": 0.668,
+    "defects_count": 0,
+    "polygon": null
+  },
+  "tee": null,
+  "tubo": {
+    "label": "tubo_pvc",
+    "raw_class": "opencv_edge_tubo_pvc",
+    "confidence": 0.882,
+    "u": 405.9,
+    "v": 270.8,
+    "x_cm": 16.81,
+    "y_cm": 6.53,
+    "z_cm": 8.5,
+    "yaw_deg": -166.2,
+    "bbox": [
+      400,
+      261,
+      637,
+      341
+    ],
+    "area_px": 5336.5,
+    "solidity": 0.931,
+    "aspect_ratio": 10.207,
+    "source": "opencv",
+    "circularity": 0.213,
+    "defects_count": 0,
+    "polygon": [
+      [
+        633,
+        342
+      ],
+      [
+        639,
+        318
+      ],
+      [
+        405,
+        258
+      ],
+      [
+        399,
+        282
+      ]
+    ]
+  },
+  "inciertas": [],
+  "counts_by_class": {
+    "codo_pvc": 0,
+    "union_pvc": 2,
+    "tee_pvc": 0,
+    "tubo_pvc": 1,
+    "incierta": 0
+  },
+  "all_detections": [
+    {
+      "label": "union_pvc",
+      "raw_class": "opencv_union_pvc",
+      "confidence": 0.595,
+      "u": 103.1,
+      "v": 289.3,
+      "x_cm": 17.74,
+      "y_cm": -8.61,
+      "z_cm": 6.0,
+      "yaw_deg": 12.3,
+      "bbox": [
+        84,
+        277,
+        123,
+        302
+      ],
+      "area_px": 613.5,
+      "solidity": 0.945,
+      "aspect_ratio": 2.008,
+      "source": "opencv",
+      "circularity": 0.673,
+      "defects_count": 0,
+      "polygon": null
+    },
+    {
+      "label": "union_pvc",
+      "raw_class": "opencv_union_pvc",
+      "confidence": 0.72,
+      "u": 148.0,
+      "v": 283.4,
+      "x_cm": 17.44,
+      "y_cm": -6.36,
+      "z_cm": 6.0,
+      "yaw_deg": 102.1,
+      "bbox": [
+        132,
+        257,
+        167,
+        314
+      ],
+      "area_px": 1249.5,
+      "solidity": 0.937,
+      "aspect_ratio": 1.852,
+      "source": "opencv",
+      "circularity": 0.668,
+      "defects_count": 0,
+      "polygon": null
+    },
+    {
+      "label": "tubo_pvc",
+      "raw_class": "opencv_edge_tubo_pvc",
+      "confidence": 0.882,
+      "u": 405.9,
+      "v": 270.8,
+      "x_cm": 16.81,
+      "y_cm": 6.53,
+      "z_cm": 8.5,
+      "yaw_deg": -166.2,
+      "bbox": [
+        400,
+        261,
+        637,
+        341
+      ],
+      "area_px": 5336.5,
+      "solidity": 0.931,
+      "aspect_ratio": 10.207,
+      "source": "opencv",
+      "circularity": 0.213,
+      "defects_count": 0,
+      "polygon": [
+        [
+          633,
+          342
+        ],
+        [
+          639,
+          318
+        ],
+        [
+          405,
+          258
+        ],
+        [
+          399,
+          282
+        ]
+      ]
+    }
+  ],
+  "verification": {
+    "decision": "APROBADO",
+    "recipe": "E2",
+    "near_fixture_count": 1,
+    "closest_label": "tubo_pvc",
+    "offset_cm": 2.53,
+    "uncertain_count": 0,
+    "reason": "Acople verificado en fixture (tubo_pvc, desv=2.5 cm)"
+  }
+}

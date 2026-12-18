@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SRDF alineado con robot.xacro de ~/ros2_lyrical/phantom_ws/src/pincher_description -->
+<robot name="filoberta">
+
+  <group name="arm">
+    <chain base_link="link0" tip_link="gripper_bar"/>
+  </group>
+
+  <group name="gripper">
+    <joint name="gripper"/>
+  </group>
+
+  <end_effector name="pincher_gripper" parent_link="gripper_bar" group="gripper" parent_group="arm"/>
+
+  <virtual_joint name="virtual_joint" type="fixed" parent_frame="world" child_link="world"/>
+
+  <!-- Poses seguras en radianes (coherentes con Lab 5 y pvc_assembly.yaml) -->
+  <group_state name="home" group="arm">
+    <joint name="waist" value="0.0"/>
+    <joint name="shoulder" value="0.0"/>
+    <joint name="elbow" value="0.0"/>
+    <joint name="wrist" value="0.0"/>
+  </group_state>
+
+  <group_state name="scan" group="arm">
+    <joint name="waist" value="0.0"/>
+    <joint name="shoulder" value="-0.9599"/>
+    <joint name="elbow" value="1.7453"/>
+    <joint name="wrist" value="0.7854"/>
+  </group_state>
+
+  <group_state name="recovery" group="arm">
+    <joint name="waist" value="0.0"/>
+    <joint name="shoulder" value="-0.5236"/>
+    <joint name="elbow" value="1.3090"/>
+    <joint name="wrist" value="0.6981"/>
+  </group_state>
+
+  <!-- Estados de pinza mecánica PVC: open=50° (0.8727 rad), grip_codo=38° (0.6632 rad) -->
+  <group_state name="open" group="gripper">
+    <joint name="gripper" value="0.8727"/>
+  </group_state>
+
+  <group_state name="grip_codo" group="gripper">
+    <joint name="gripper" value="0.6632"/>
+  </group_state>
+
+  <disable_collisions link1="link0" link2="link1" reason="Adjacent"/>
+  <disable_collisions link1="link1" link2="link2" reason="Adjacent"/>
+  <disable_collisions link1="link2" link2="link3" reason="Adjacent"/>
+  <disable_collisions link1="link3" link2="link4" reason="Adjacent"/>
+  <disable_collisions link1="link4" link2="gripper_bar" reason="Adjacent"/>
+  <disable_collisions link1="link4" link2="prop" reason="Adjacent"/>
+  <disable_collisions link1="gripper_bar" link2="prop" reason="Never"/>
+  <disable_collisions link1="gripper_bar" link2="finger_1" reason="Adjacent"/>
+  <disable_collisions link1="gripper_bar" link2="finger_2" reason="Adjacent"/>
+  <disable_collisions link1="finger_1" link2="finger_2" reason="Never"/>
+</robot>

@@ -1,0 +1,113 @@
+pvc_assembly_node:
+  ros__parameters:
+    # Geometría medida del PhantomX Pincher X100 AX-12A (idéntica a Lab_5.py / UI CI.py)
+    L1_m: 0.137
+    L2_m: 0.105
+    L3_m: 0.105
+    L4_m: 0.108
+    joint_names: ["waist", "shoulder", "elbow", "wrist", "gripper"]
+
+    # Límites articulares seguros (alineados con Lab_5.py y tope anti-overload en shoulder ID 2 <= 52°)
+    limits_waist_deg: [-125.0, 110.0]
+    limits_shoulder_deg: [-70.0, 52.0]
+    limits_elbow_deg: [-110.0, 115.0]
+    limits_wrist_deg: [-80.0, 82.0]
+    limits_gripper_deg: [-55.0, 55.0]
+
+    # Offsets de calibración de cero de Actividad 5 (Lab_5.py / UI CI.py)
+    offsets_cero_deg: [0.12, 0.14, 0.20, -0.32, 0.25]
+    usar_offset_cero: true
+
+    # Control de trayectoria y espera en lazo cerrado (movimiento suave anti-overload AX-12A)
+    interp_method: "quintica"       # quintica | cubica | lineal
+    interp_dt_sec: 0.05             # dt = 0.05 s (20 Hz, igual que Lab_5.py)
+    motion_duration_sec: 2.0
+    profile_velocity: 75            # velocidad suave para evitar picos de corriente/overload en ID 2
+    position_tolerance_deg: 3.0     # tolerancia de esperar_posicion() en Lab_5.py
+    position_timeout_sec: 6.0       # timeout de esperar_posicion() en Lab_5.py
+    position_settle_sec: 0.25       # pausa corta de asentamiento al llegar
+    ik_elbow_mode: "arriba"         # prioriza codo arriba despejado (aproximación por arriba, no invasiva)
+
+    # Calibración de pinza mecánica (confirmada físicamente para PVC 1/2")
+    gripper_open_deg: 50.0
+    gripper_grip_deg: 38.0
+    gripper_settle_sec: 0.6
+
+    # Poses seguras predefinidas [waist, shoulder, elbow, wrist, gripper] (grados)
+    pose_home_deg: [0.0, 0.0, 0.0, 0.0, 50.0]
+    pose_scan_deg: [0.0, -55.0, 100.0, 45.0, 50.0]
+    pose_recovery_deg: [0.0, -30.0, 75.0, 40.0, 50.0]
+
+    # Estrategia de aproximación por arriba (top_down = vertical limpia y no invasiva; axial = opcional)
+    approach_strategy: "top_down"
+    adaptive_z_lift_max_cm: 1.5     # si el punto está en el borde del alcance, eleva Z suavemente hasta +1.5 cm
+    safe_radius_min_cm: 9.0         # radio mínimo cómodo para seguimiento y operación
+    safe_radius_max_cm: 24.0        # radio máximo cómodo con shoulder <= 52°
+
+    # Offsets finos en cero por defecto para apuntar directamente al vector lateral favorable sin desvío artificial
+    offset_x_cm: 0.0                # ajuste fino en X desde HMI (0.0 = directo al punto del vector lateral)
+    offset_y_cm: 0.0                # ajuste fino en Y desde HMI (0.0 = directo al punto del vector lateral)
+    offset_z_cm: 0.0                # ajuste fino vertical en vivo (se suma a z_pick y z_insert)
+    calibration_file: "~/ros2_lyrical/phantom_pvc_ws/evidencias/calibracion_offsets.json"
+    z_codo_approach_cm: 13.5        # aproximación alta y despejada por encima del codo
+    z_codo_pick_cm: 5.5             # descenso sobre el cuerpo medio del codo PVC 1/2" sin forzar shoulder
+    z_lift_cm: 14.0                 # elevación limpia tras agarre
+    z_tubo_approach_cm: 14.5        # traslado alto por encima del área de trabajo
+    z_tubo_insert_cm: 7.5           # posicionamiento/acople vertical no invasivo sobre tubo o fixture
+    z_retract_cm: 14.5              # retirada vertical antes de volver a SCAN
+
+    # Alturas operativas por arriba (TOP_DOWN); piso rígido Z de 2 zonas (-20 mm cajas / -70 mm tapa blanca) SIEMPRE activo
+    use_zone_pick_heights: false
+    use_two_zone_z_floor: true
+    z_codo_pick_boxes_cm: 6.5
+    z_codo_pick_white_cm: 5.5
+    z_tubo_insert_boxes_cm: 8.0
+    z_tubo_insert_white_cm: 7.0
+    pipe_lead_in_cm: 3.2
+    pipe_insert_depth_cm: 1.5
+    tubo_detect_wait_sec: 1.0
+
+    # Búsqueda adaptativa de ángulo de ataque por arriba (-90° = vertical hacia abajo)
+    preferred_pitch_deg: -85.0
+    min_pitch_deg: -90.0
+    max_pitch_deg: -40.0
+    pitch_step_deg: 5.0
+
+    insert_hold_sec: 0.5
+    auto_cycle: false
+    detection_timeout_sec: 1.2
+    min_codo_tubo_distance_cm: 3.0
+    # Piso rígido anti-colisión en Z por dos zonas (Z = 0 en la base del robot):
+    # - Cajas de colores (y zona externa): mínimo -20 mm (-2.0 cm)
+    # - Tapa circular blanca: mínimo -70 mm (-7.0 cm)
+    z_min_safe_cm: -2.0
+    z_min_colored_boxes_cm: -2.0
+    z_min_white_base_cm: -7.0
+    white_base_center_cm: [12.7, -0.2]
+    white_base_radius_cm: 5.1
+    white_base_safety_margin_cm: 0.8
+
+    # Seguimiento visual continuo seguro por arriba (usando lecturas filtradas por Kalman)
+    z_track_cm: 14.0
+    track_deadband_cm: 0.6
+    track_max_step_deg: 4.0
+    track_rate_hz: 12.5
+
+    # Configuración de Línea Común y Estación 3 (Yaskawa Motoman MH6 + Pincher X100 P3)
+    default_mode: "E"               # "E" (Ensamblaje) o "C" (Clasificación y transferencia)
+    default_recipe: "E2"            # "C0", "E1" (Unión), "E2" (Codo 90°), "E3" (Tee)
+    motoman_assumed_ok: true        # Asume que el Motoman MH6 posicionó exitosamente el tubo PVC 1/2"
+    motoman_auto_confirm: true      # true = confirmación automática sincronizada; false = manual desde HMI
+    motoman_sim_duration_sec: 0.8
+    fixture_tubo_cm: [14.5, 5.5]    # Posición calibrada del fixture donde Motoman MH6 coloca el tubo
+    transfer_out_cm: [14.5, 5.5]    # Zona de transferencia para Modo C (sin inserción)
+    station4_auto_ack: true         # true = acuse automático E4; false = requiere acuse manual HMI
+    insertion_mode: "parcial_guiada_en_fixture"
+    batch_target: 10                # Meta de ciclos del Cuadro 3 del PDF
+    metrics_dir: "~/ros2_lyrical/phantom_pvc_ws/evidencias"
+
+    # Responsables visibles en la HMI común
+    responsible_e1: "Equipo E1 (ABB Caín + P1)"
+    responsible_e2: "Equipo E2 (Epson Junior + P2)"
+    responsible_e3: "Samuel Osorio (Motoman MH6 + P3)"
+    responsible_e4: "Equipo E4 (ABB Abel + P4)"

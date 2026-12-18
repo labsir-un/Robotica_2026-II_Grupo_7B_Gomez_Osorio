@@ -1,0 +1,10 @@
+# Dependencias Python del subsistema Pincher P3 + Vision + HMI (ROS 2 Lyrical)
+numpy>=1.26.0
+opencv-python>=4.9.0
+PyQt6>=6.6.0
+PyYAML>=6.0
+pyserial>=3.5
+pytest>=8.0.0
+
+# Opcional: habilitar solo si se utiliza deteccion YOLOv8 con pesos .pt
+# ultralytics>=8.2.0

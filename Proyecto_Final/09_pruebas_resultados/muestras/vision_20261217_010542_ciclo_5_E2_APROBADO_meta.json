@@ -1,0 +1,52 @@
+{
+  "timestamp": 1797487542.664,
+  "mode": "opencv",
+  "camera_live": true,
+  "source_tag": "V4L2 (/dev/video0 MJPG)",
+  "camera_device": "/dev/video0",
+  "view_mode": "rgb",
+  "fps": 15.1,
+  "hsv_lower": [
+    0,
+    0,
+    155
+  ],
+  "hsv_upper": [
+    180,
+    65,
+    255
+  ],
+  "fixture_tubo_cm": [
+    14.5,
+    5.5
+  ],
+  "roi_center_px": [
+    246.9,
+    220.4
+  ],
+  "white_bases_ignored": 0,
+  "bg_reference_active": false,
+  "kalman_enabled": true,
+  "kalman_confirmed_tracks": 0,
+  "kalman_tracks": [],
+  "codo": null,
+  "union": null,
+  "tee": null,
+  "tubo": null,
+  "inciertas": [],
+  "counts_by_class": {
+    "codo_pvc": 0,
+    "union_pvc": 0,
+    "tee_pvc": 0,
+    "tubo_pvc": 0,
+    "incierta": 0
+  },
+  "all_detections": [],
+  "verification": {
+    "decision": "RECHAZADO",
+    "recipe": "E2",
+    "near_fixture_count": 0,
+    "uncertain_count": 0,
+    "reason": "Sin evidencia de subconjunto en zona de fixture"
+  }
+}

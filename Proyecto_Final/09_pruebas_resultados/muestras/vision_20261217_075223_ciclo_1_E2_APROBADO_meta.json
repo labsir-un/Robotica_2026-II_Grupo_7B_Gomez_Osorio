@@ -1,0 +1,190 @@
+{
+  "timestamp": 1797511943.498,
+  "mode": "opencv",
+  "camera_live": true,
+  "source_tag": "V4L2 (/dev/video0 MJPG)",
+  "camera_device": "/dev/video0",
+  "view_mode": "rgb",
+  "fps": 14.4,
+  "hsv_lower": [
+    0,
+    0,
+    155
+  ],
+  "hsv_upper": [
+    180,
+    65,
+    255
+  ],
+  "fixture_tubo_cm": [
+    14.5,
+    5.5
+  ],
+  "roi_center_px": [
+    280.0,
+    205.0
+  ],
+  "white_bases_ignored": 0,
+  "white_base_world": {
+    "x_cm": 12.85,
+    "y_cm": 0.27,
+    "radius_cm": 4.64
+  },
+  "bg_reference_active": false,
+  "kalman_enabled": true,
+  "kalman_confirmed_tracks": 1,
+  "kalman_tracks": [
+    {
+      "track_id": 32,
+      "label": "codo_pvc",
+      "hits": 9,
+      "age": 9,
+      "missed": 0,
+      "predicted": false,
+      "vel_u_px_s": 0.3,
+      "vel_v_px_s": -0.4,
+      "pos_std_px": 2.62,
+      "raw_u": 377.0,
+      "raw_v": 282.0
+    }
+  ],
+  "rl_stats": {
+    "enabled": true,
+    "total_updates": 0,
+    "positive_rewards": 0,
+    "negative_rewards": 0,
+    "corrections": 0,
+    "avg_reward": 0.0,
+    "baseline": 0.0,
+    "policy_weight": 0.0,
+    "replay_size": 0,
+    "bandit": {
+      "active_idx": 0,
+      "active_name": "standard",
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "q_values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "total_pulls": 5
+    },
+    "model_path": "/home/samuel/ros2_lyrical/phantom_pvc_ws/evidencias/pvc_rl_model.json"
+  },
+  "codo": {
+    "label": "codo_pvc",
+    "raw_class": "opencv_codo_pvc",
+    "confidence": 0.868,
+    "u": 375.9,
+    "v": 281.5,
+    "x_cm": 18.32,
+    "y_cm": 4.79,
+    "z_cm": 6.0,
+    "yaw_deg": 36.9,
+    "bbox": [
+      348,
+      249,
+      431,
+      303
+    ],
+    "area_px": 2413.0,
+    "solidity": 0.806,
+    "aspect_ratio": 1.09,
+    "source": "opencv",
+    "circularity": 0.51,
+    "defects_count": 1,
+    "polygon": null,
+    "approach_align_err_deg": 39.1,
+    "tcp_base_angle_deg": 14.8,
+    "pipe_world_dir": null,
+    "features": [
+      0.8059,
+      0.0393,
+      0.5103,
+      0.6004,
+      0.3333,
+      0.426,
+      0.6746,
+      0.9987,
+      0.1903,
+      0.6387,
+      0.0,
+      -0.0629
+    ],
+    "rl_adjusted": false,
+    "rl_prob": 0.2
+  },
+  "union": null,
+  "tee": null,
+  "tubo": null,
+  "inciertas": [],
+  "counts_by_class": {
+    "codo_pvc": 1,
+    "union_pvc": 0,
+    "tee_pvc": 0,
+    "tubo_pvc": 0,
+    "incierta": 0
+  },
+  "all_detections": [
+    {
+      "label": "codo_pvc",
+      "raw_class": "opencv_codo_pvc",
+      "confidence": 0.868,
+      "u": 375.9,
+      "v": 281.5,
+      "x_cm": 18.32,
+      "y_cm": 4.79,
+      "z_cm": 6.0,
+      "yaw_deg": 36.9,
+      "bbox": [
+        348,
+        249,
+        431,
+        303
+      ],
+      "area_px": 2413.0,
+      "solidity": 0.806,
+      "aspect_ratio": 1.09,
+      "source": "opencv",
+      "circularity": 0.51,
+      "defects_count": 1,
+      "polygon": null,
+      "approach_align_err_deg": 39.1,
+      "tcp_base_angle_deg": 14.8,
+      "pipe_world_dir": null,
+      "features": [
+        0.8059,
+        0.0393,
+        0.5103,
+        0.6004,
+        0.3333,
+        0.426,
+        0.6746,
+        0.9987,
+        0.1903,
+        0.6387,
+        0.0,
+        -0.0629
+      ],
+      "rl_adjusted": false,
+      "rl_prob": 0.2
+    }
+  ],
+  "verification": {
+    "decision": "APROBADO",
+    "recipe": "E2",
+    "near_fixture_count": 1,
+    "closest_label": "codo_pvc",
+    "offset_cm": 3.89,
+    "uncertain_count": 0,
+    "reason": "Acople verificado en fixture (codo_pvc, desv=3.9 cm)"
+  }
+}

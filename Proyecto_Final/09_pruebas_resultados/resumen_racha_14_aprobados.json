@@ -1,0 +1,21 @@
+{
+  "fuente_log": "python3_111314_1797487314375.log (2026-12-17 01:03–01:10)",
+  "estacion": "Estación 3 - PhantomX Pincher X100 (P3) | Interfaz Motoman MH6",
+  "receta": "E2 (Ensamble en L - Codo 90° + Tubo PVC 1/2\")",
+  "modo_insercion": "parcial_guiada_en_fixture",
+  "ciclos_completados": 14,
+  "ciclos_aprobados": 14,
+  "indicadores_cuadro3": {
+    "exactitud_clasificacion_pct": 100.0,
+    "exito_recogida_colocacion_pct": 100.0,
+    "exito_transferencia_pct": 100.0,
+    "exito_montaje_aceptacion_pct": 100.0,
+    "tiempo_ciclo_promedio_e3_s": 22.26,
+    "tiempo_ciclo_min_e3_s": 21.2,
+    "tiempo_ciclo_max_e3_s": 27.28,
+    "tiempo_ciclo_desv_std_e3_s": 1.63,
+    "tiempo_ciclo_promedio_global_s": 29.06,
+    "alarmas_previas_ik_limites": 10,
+    "nota_alarmas": "Durante esta sesión el límite temporal de shoulder estaba en 32° y bloqueó intentos en el borde exterior antes de reajustarse a 52° anti-overload; todos los ciclos planificados (14/14) finalizaron APROBADO."
+  }
+}

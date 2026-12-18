@@ -1,0 +1,114 @@
+{
+  "timestamp": 1797491932.338,
+  "mode": "opencv",
+  "camera_live": true,
+  "source_tag": "V4L2 (/dev/video0 MJPG)",
+  "camera_device": "/dev/video0",
+  "view_mode": "rgb",
+  "fps": 14.9,
+  "hsv_lower": [
+    0,
+    0,
+    155
+  ],
+  "hsv_upper": [
+    180,
+    65,
+    255
+  ],
+  "fixture_tubo_cm": [
+    14.5,
+    5.5
+  ],
+  "roi_center_px": [
+    280.0,
+    205.0
+  ],
+  "white_bases_ignored": 1,
+  "bg_reference_active": false,
+  "kalman_enabled": true,
+  "kalman_confirmed_tracks": 1,
+  "kalman_tracks": [
+    {
+      "track_id": 8,
+      "label": "codo_pvc",
+      "hits": 8,
+      "age": 8,
+      "missed": 0,
+      "predicted": false,
+      "vel_u_px_s": -0.1,
+      "vel_v_px_s": -0.1,
+      "pos_std_px": 2.78,
+      "raw_u": 349.9,
+      "raw_v": 287.7
+    }
+  ],
+  "codo": {
+    "label": "codo_pvc",
+    "raw_class": "opencv_codo_pvc",
+    "confidence": 0.758,
+    "u": 350.0,
+    "v": 287.7,
+    "x_cm": 18.64,
+    "y_cm": 3.5,
+    "z_cm": 6.0,
+    "yaw_deg": 161.2,
+    "bbox": [
+      311,
+      256,
+      390,
+      316
+    ],
+    "area_px": 2996.0,
+    "solidity": 0.903,
+    "aspect_ratio": 1.115,
+    "source": "opencv",
+    "circularity": 0.647,
+    "defects_count": 1,
+    "polygon": null
+  },
+  "union": null,
+  "tee": null,
+  "tubo": null,
+  "inciertas": [],
+  "counts_by_class": {
+    "codo_pvc": 1,
+    "union_pvc": 0,
+    "tee_pvc": 0,
+    "tubo_pvc": 0,
+    "incierta": 0
+  },
+  "all_detections": [
+    {
+      "label": "codo_pvc",
+      "raw_class": "opencv_codo_pvc",
+      "confidence": 0.758,
+      "u": 350.0,
+      "v": 287.7,
+      "x_cm": 18.64,
+      "y_cm": 3.5,
+      "z_cm": 6.0,
+      "yaw_deg": 161.2,
+      "bbox": [
+        311,
+        256,
+        390,
+        316
+      ],
+      "area_px": 2996.0,
+      "solidity": 0.903,
+      "aspect_ratio": 1.115,
+      "source": "opencv",
+      "circularity": 0.647,
+      "defects_count": 1,
+      "polygon": null
+    }
+  ],
+  "verification": {
+    "decision": "RECHAZADO",
+    "recipe": "E2",
+    "near_fixture_count": 0,
+    "uncertain_count": 0,
+    "reason": "Sin evidencia de subconjunto en zona de fixture"
+  }
+}

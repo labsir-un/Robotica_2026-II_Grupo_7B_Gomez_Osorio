@@ -1,0 +1,112 @@
+pvc_vision_node:
+  ros__parameters:
+    # Cámara en directo (0 = webcam principal Windows/Linux, /dev/video0 = V4L2/usbipd)
+    camera_device: "0"
+    frame_width: 640
+    frame_height: 480
+    publish_rate_hz: 20.0
+    use_simulated_camera: false
+    use_windows_bridge: true
+    windows_python_path: ""
+    show_window: false
+    view_mode: "rgb"
+    evidence_dir: "~/ros2_lyrical/phantom_pvc_ws/evidencias"
+
+    # Homografía planar calibrada al marco real del Pincher (base arriba: +v=+X hacia abajo, +u=+Y hacia caja roja / waist>0)
+    px_center_u: 280.0
+    px_center_v: 205.0
+    roi_radius_px: 225.0
+    auto_center_roi: false
+    homography_r_px: 130.0
+    homography_r_cm: 6.5
+    world_center_x_cm: 14.5
+    world_center_y_cm: 0.0
+    scale_x_gain: 1.0
+    scale_y_gain: 1.0
+    camera_offset_x_cm: 0.0
+    camera_offset_y_cm: 0.0
+    fixture_tubo_cm: [14.5, 5.5]
+
+    # Modo de detección: "auto" (usa YOLO si existe .pt + ultralytics; si no OpenCV), "yolo" o "opencv"
+    detector_mode: "auto"
+    model_path: ""
+    conf_threshold: 0.55
+
+    # Aliases de clases YOLO aceptadas (4 clases PVC 1/2")
+    codo_classes: ["codo", "codo_pvc", "elbow", "pvc_elbow"]
+    union_classes: ["union", "union_pvc", "cople", "coupler", "coupling"]
+    tee_classes: ["tee", "tee_pvc", "te", "pvc_tee"]
+    tubo_classes: ["tubo", "tubo_pvc", "pipe", "pvc_pipe"]
+
+    # Parámetros del detector OpenCV (PVC 1/2" blanco, excluyendo base circular blanca y pinza)
+    min_area_px: 600.0
+    max_area_px: 13000.0
+    pvc_hsv_lower: [0, 0, 155]
+    pvc_hsv_upper: [180, 65, 255]
+    use_separate_hsv: false
+    codo_hsv_lower: [0, 0, 155]
+    codo_hsv_upper: [180, 65, 255]
+    tubo_hsv_lower: [0, 0, 155]
+    tubo_hsv_upper: [180, 65, 255]
+    elbow_max_solidity: 0.935
+    pipe_min_solidity: 0.88
+    pipe_circularity_min: 0.80
+    pipe_circle_max_area_px: 5500.0
+    pipe_long_aspect_min: 2.35
+    pipe_long_max_width_px: 75.0
+    union_aspect_min: 1.22
+    union_max_area_px: 7500.0
+    defect_depth_ratio_min: 0.13
+
+    # Exclusión automática de base blanca y dedos de pinza + detección sobre base blanca
+    ignore_white_base: true
+    white_base_min_area_px: 13000.0
+    white_base_min_radius_px: 58.0
+    white_base_min_circle_fill: 0.52
+    detect_on_white_base: true
+    ignore_gripper_border: true
+    border_margin_px: 6
+    min_pvc_mean_v: 190.0
+    max_pvc_mean_s: 50.0
+    bg_diff_threshold: 24.0
+
+    # Detección de tubo PVC 1/2" recto entrando desde un borde (reporta su boca/extremo libre)
+    detect_edge_pipe: true
+    pipe_edge_min_width_px: 22.0
+    pipe_edge_max_width_px: 72.0
+    pipe_edge_min_length_px: 75.0
+    pipe_edge_min_aspect: 2.0
+    pipe_edge_min_solidity: 0.89
+    pipe_edge_min_rect_fill: 0.78
+    pipe_edge_min_v: 200.0
+    pipe_edge_max_s: 45.0
+    pipe_edge_max_area_px: 18000.0
+
+    # Filtro de Kalman 2D para estabilización de lecturas PVC y centro ROI
+    kalman_enabled: true
+    kalman_process_noise_accel: 28.0
+    kalman_measurement_noise_px: 5.5
+    kalman_velocity_damping: 0.85
+    kalman_gate_mahalanobis: 4.5
+    kalman_max_gate_px: 58.0
+    kalman_min_hits: 3
+    kalman_max_missed_frames: 6
+    kalman_yaw_alpha: 0.25
+
+    # Aprendizaje por refuerzo sostenido en línea (REINFORCE + corrección supervisada + Bandit HSV)
+    rl_enabled: true
+    rl_model_path: "~/ros2_lyrical/phantom_pvc_ws/evidencias/pvc_rl_model.json"
+    rl_learning_rate: 0.08
+    rl_bandit_enabled: false
+
+    # Alturas nominales publicadas (en cm)
+    codo_z_cm: 6.0
+    union_z_cm: 6.0
+    tee_z_cm: 6.0
+    tubo_z_cm: 8.5
+
+    # Posiciones de prueba para cámara sintética (cuando use_simulated_camera:=true)
+    sim_codo_cm: [13.5, -5.0]
+    sim_union_cm: [11.5, -1.5]
+    sim_tee_cm: [16.5, -2.5]
+    sim_tubo_cm: [14.5, 5.5]
