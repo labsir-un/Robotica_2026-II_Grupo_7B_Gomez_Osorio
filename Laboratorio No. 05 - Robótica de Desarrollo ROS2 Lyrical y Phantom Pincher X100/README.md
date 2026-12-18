@@ -327,8 +327,9 @@ El flujo completo para capturar simulaciones en WSL2/Windows (OBS Studio, Recort
 
 ## 7. Evidencia en video (YouTube)
 
-> El video abre con [Lab5](https://drive.google.com/drive/folders/1_d-5pTvVhMv8-Q_x9dKPeZKMGlNCsbwb?usp=sharing).
-> Link del video: [dfsgd]
+- Video Lab 5: [Video Lab 5](https://www.youtube.com/watch?v=3_D7EGSaDhQ).
+
+[![Laboratorio No. 05 | Robótica de Desarrollo: ROS 2 Lyrical Luth y Phantomx | Grupo 7B | 2026-II](https://i.ytimg.com/vi/3_D7EGSaDhQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=3_D7EGSaDhQ)
 ---
 
 ## 8. Conclusiones individuales
