@@ -390,8 +390,8 @@ Para reproducir el laboratorio en Ubuntu 26.04 LTS con ROS 2 Lyrical Luth:
 
 ## 13. Video explicativo
 
-- **Enlace al video (máximo 10 minutos, con introducción LabSIR, presentación del equipo, explicación de código, arquitectura ROS 2 y conclusiones):** *(pendiente de adjuntar enlace tras la subida)*
-
+- **Enlace al video:** [Video de Youtube Turtle Controller](https://youtu.be/sUU5yUjcta0)
+- [![](https://img.youtu.be/sUU5yUjcta0)](https://youtu.be/sUU5yUjcta0)
 ---
 
 ## 14. Conclusiones
