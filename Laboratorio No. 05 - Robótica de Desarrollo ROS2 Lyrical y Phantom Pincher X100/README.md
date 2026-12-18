@@ -3,9 +3,9 @@
 | Información general | Detalle |
 | :--- | :--- |
 | **Asignatura** | Robótica (2026-II) |
-| **Institución** | Universidad Nacional de Colombia, Sede Bogotá — LabSIR |
+| **Institución** | Universidad Nacional de Colombia, Sede Bogotá|
 | **Profesores** | Pedro Fabián Cárdenas Herrera y Manuel Felipe Carranza Montenegro |
-| **Integrantes (Grupo 7B)** | Samuel David Osorio Gutiérrez ([SamuelOsorio2023](https://github.com/SamuelOsorio2023)) y Santiago Gómez Camargo ([SantiagoBlitzkrieg](https://github.com/SantiagoBlitzkrieg)) |
+| **Integrantes (Grupo 7B)** | Samuel David Osorio Gutiérrez y Santiago Gómez Camargo  |
 | **Entorno y hardware** | Ubuntu 26.04 LTS (WSL 2), ROS 2 Lyrical Luth, Python 3, RViz2 y PhantomX Pincher X100 (5× DYNAMIXEL AX-12A) |
 
 ---
@@ -327,13 +327,8 @@ El flujo completo para capturar simulaciones en WSL2/Windows (OBS Studio, Recort
 
 ## 7. Evidencia en video (YouTube)
 
-> Ambos videos abren con la [introducción oficial del laboratorio LabSIR](https://drive.google.com/file/d/1wSxw7m7n5hX0tkc8COHOLLAxTx3BqQSe/view?usp=sharing).
-
-| Entregable | Actividades cubiertas | Enlace |
-| :--- | :--- | :--- |
-| **Video 1: Actividades del laboratorio** | Act. 4 (individual), Act. 7 (simultáneo), Act. 8 (secuencial), Act. 13 (enseñanza y repetición YAML) y Act. 14 (trazado de figuras) | `[INSERTAR_ENLACE_YOUTUBE_ACTIVIDADES]` |
-| **Video 2: Coreografía robótica** | Act. 15 (*Pedro, Pedro, Pe-*, 50 s continuos sin intervención manual) | `[INSERTAR_ENLACE_YOUTUBE_COREOGRAFIA]` |
-
+> El video abre con [Lab5](https://drive.google.com/drive/folders/1_d-5pTvVhMv8-Q_x9dKPeZKMGlNCsbwb?usp=sharing).
+> Link del video: [dfsgd]
 ---
 
 ## 8. Conclusiones individuales
