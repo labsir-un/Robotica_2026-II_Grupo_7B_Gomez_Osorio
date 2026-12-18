@@ -391,7 +391,7 @@ Para reproducir el laboratorio en Ubuntu 26.04 LTS con ROS 2 Lyrical Luth:
 ## 13. Video explicativo
 
 - **Enlace al video:** [Video de Youtube Turtle Controller](https://youtu.be/sUU5yUjcta0)
-- [![](https://img.youtu.be/sUU5yUjcta0)](https://youtu.be/sUU5yUjcta0)
+- [![(https://ytimg.com)](https://youtu.be/sUU5yUjcta0))
 ---
 
 ## 14. Conclusiones
