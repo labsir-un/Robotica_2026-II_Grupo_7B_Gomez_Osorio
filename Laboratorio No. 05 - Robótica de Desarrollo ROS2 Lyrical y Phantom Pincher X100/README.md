@@ -81,25 +81,24 @@ Laboratorio No. 05 - Robótica de Desarrollo ROS2 Lyrical y Phantom Pincher X100
 
 ## 3. Diagrama de flujo de acciones y grafo ROS 2
 
-![Diagrama de flujo y arquitectura ROS 2](docs/diagramas/diagrama_flujo_arquitectura.svg)
 
 ```mermaid
 flowchart TD
-    A[Menu.py / Lab_5.py / interfaz_pincher.py] --> B[MonitorLocal suscrito a /joint_states]
-    B --> C{Actividad seleccionada 4-15}
-    C -->|Act. 4, 5, 7, 8| D[Comandos articulares individuales / simultáneos / secuenciales]
-    C -->|Act. 9, 10| E[Generador temporal: Lineal, Cúbica, Quíntica, Sinusoidal]
-    C -->|Act. 11, 12| F[Cinemática Directa DH / Inversa 4 ramas]
-    C -->|Act. 13, 14, 15| G[Lectura y reproducción de poses desde YAML]
-    D --> H{¿dentro_de_limites y sin STOP?}
+    A["Menu.py / Lab_5.py / interfaz_pincher.py"] --> B["MonitorLocal suscrito a /joint_states"]
+    B --> C{"Actividad seleccionada 4-15"}
+    C -->|Act. 4, 5, 7, 8| D["Comandos articulares individuales / simultáneos / secuenciales"]
+    C -->|Act. 9, 10| E["Generador temporal: Lineal, Cúbica, Quíntica, Sinusoidal"]
+    C -->|Act. 11, 12| F["Cinemática Directa DH / Inversa 4 ramas"]
+    C -->|Act. 13, 14, 15| G["Lectura y reproducción de poses desde YAML"]
+    D --> H{"¿dentro_de_limites y sin STOP?"}
     E --> H
     F --> H
     G --> H
-    H -->|No| I[BLOQUEADO: no se publica comando]
-    H -->|Sí| J[Aplicar corrección de cero err y convertir a rad]
-    J --> K[Publicar JointState en /pincher/command]
-    K --> L[control_servo.py: AX-12A físico o simulación]
-    L --> M[/joint_states + RViz2 + Marker /pincher/trazo_figura]
+    H -->|No| I["BLOQUEADO: no se publica comando"]
+    H -->|Sí| J["Aplicar corrección de cero err y convertir a rad"]
+    J --> K["Publicar JointState en /pincher/command"]
+    K --> L["control_servo.py: AX-12A físico o simulación"]
+    L --> M["/joint_states + RViz2 + Marker /pincher/trazo_figura"]
     M -->|Retroalimentación continua| B
 ```
 
