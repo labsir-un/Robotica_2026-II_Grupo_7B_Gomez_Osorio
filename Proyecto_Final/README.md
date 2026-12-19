@@ -644,5 +644,5 @@ python3 09_pruebas_resultados/comparar_manual_vs_auto.py
 Siguiendo los pasos y el entrenamiento descritos en las secciones anteriores, se logró llevar al manipulador a un punto de operación cercano al ideal para el encaje, acercando el tubo y el accesorio e incluso logrando acoplar ambas piezas a pesar de la dificultad adicional introducida al no contar con el tubo de PVC en una posición fija. Los resultados completos se presentan en el siguiente video:
 
 - **Video de demostración:** [Proyecto Final](https://youtu.be/_o2ImPN592M)
-- [![Proyecto Final Robotica](https://i.ytimg.com/vi/_o2ImPN592M/maxresdefault.jpg)](https://youtu.be/_o2ImPN592M)
+[![Proyecto Final Robotica](https://i.ytimg.com/vi/_o2ImPN592M/maxresdefault.jpg)](https://youtu.be/_o2ImPN592M)
 - **Anexo de diapositivas y registro multimedia:** [Presentación PDF](anexos/Estacion3_PhantomX_Pincher_X100.pdf) · [`anexos/README.md`](anexos/README.md) · [`10_videos_evidencias/README.md`](10_videos_evidencias/README.md)
