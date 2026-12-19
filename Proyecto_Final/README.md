@@ -645,5 +645,4 @@ Siguiendo los pasos y el entrenamiento descritos en las secciones anteriores, se
 
 - **Video de demostración:** [Proyecto Final](https://youtu.be/_o2ImPN592M)
 - [![Proyecto Final Robotica](https://i.ytimg.com/vi/_o2ImPN592M/maxresdefault.jpg)](https://youtu.be/_o2ImPN592M)
-- **Archivo correspondiente a esta estación:** `Proyecto Final etapa 3_2.mp4`
 - **Anexo de diapositivas y registro multimedia:** [Presentación PDF](anexos/Estacion3_PhantomX_Pincher_X100.pdf) · [`anexos/README.md`](anexos/README.md) · [`10_videos_evidencias/README.md`](10_videos_evidencias/README.md)
